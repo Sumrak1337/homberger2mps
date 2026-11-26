@@ -13,6 +13,8 @@ class DataManager:
         customers = pd.DataFrame(self.data["customers"])
 
         self.sets["coordinates"] = customers[["node", "x", "y"]]
+        self.sets["N"] = customers["node"]
+        self.sets["C"] = customers["node"][customers["node"] != "depot"]
 
         self.parameters["demand"] = customers[["node", "demand"]].rename(columns={"demand": "value"})
         self.parameters["ready_time"] = customers[["node", "ready_time"]].rename(columns={"ready_time": "value"})
