@@ -1,5 +1,7 @@
-from typing import Dict, Any
+from typing import Any, Dict
+
 import pandas as pd
+
 
 class DataManager:
     def __init__(self, json_data: Dict[str, Any]):
@@ -16,8 +18,21 @@ class DataManager:
         self.sets["N"] = customers["node"]
         self.sets["C"] = customers["node"][customers["node"] != "depot"]
 
-        self.parameters["demand"] = customers[["node", "demand"]].rename(columns={"demand": "value"})
-        self.parameters["ready_time"] = customers[["node", "ready_time"]].rename(columns={"ready_time": "value"})
-        self.parameters["due_date"] = customers[["node", "due_date"]].rename(columns={"due_date": "value"})
-        self.parameters["service_time"] = customers[["node", "service_time"]].rename(columns={"service_time": "value"})
-        self.parameters["scalars"] = pd.DataFrame({"number": [self.data["number"]], "capacity": [self.data["capacity"]]})
+        self.parameters["demand"] = customers[["node", "demand"]].rename(
+            columns={"demand": "value"}
+        )
+        self.parameters["ready_time"] = customers[
+            ["node", "ready_time"]
+        ].rename(columns={"ready_time": "value"})
+        self.parameters["due_date"] = customers[["node", "due_date"]].rename(
+            columns={"due_date": "value"}
+        )
+        self.parameters["service_time"] = customers[
+            ["node", "service_time"]
+        ].rename(columns={"service_time": "value"})
+        self.parameters["scalars"] = pd.DataFrame(
+            {
+                "number": [self.data["number"]],
+                "capacity": [self.data["capacity"]],
+            }
+        )
